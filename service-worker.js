@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "ppsu-harmul-shell-v1";
+const CACHE_NAME = "ppsu-harmul-shell-v2";
 const CACHE_PREFIX = "ppsu-harmul-";
 const APP_ROOT = "/ppsu-harmul/";
 
@@ -22,13 +22,17 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(
-        keys
-          .filter((key) =>
-            key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME
-          )
-          .map((key) => caches.delete(key))
-      ))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter(
+              (key) =>
+                key.startsWith(CACHE_PREFIX) &&
+                key !== CACHE_NAME
+            )
+            .map((key) => caches.delete(key))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
@@ -40,7 +44,9 @@ self.addEventListener("fetch", (event) => {
   if (
     request.method !== "GET" ||
     url.origin !== self.location.origin
-  ) return;
+  ) {
+    return;
+  }
 
   if (
     request.mode === "navigate" &&
@@ -51,9 +57,11 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
+
             caches.open(CACHE_NAME)
               .then((cache) => cache.put(APP_ROOT, copy));
           }
+
           return response;
         })
         .catch(async () => {
