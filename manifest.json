@@ -1,0 +1,33 @@
+{
+  "id": "/ppsu-harmul/",
+  "name": "PPSU HARMUL - Harapan Mulia",
+  "short_name": "PPSU HARMUL",
+  "description": "Portal pengelolaan karyawan, zona kerja, laporan, jadwal, dan informasi PPSU Kelurahan Harapan Mulia.",
+  "lang": "id-ID",
+  "start_url": "/ppsu-harmul/",
+  "scope": "/ppsu-harmul/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#ff7900",
+  "icons": [
+    {
+      "src": "/ppsu-harmul/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ppsu-harmul/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ppsu-harmul/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

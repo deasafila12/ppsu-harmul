@@ -1,0 +1,32 @@
+PAKET PWA PPSU HARMUL
+
+Isi:
+- index.html: HTML V20 yang diberi tautan manifest dan pendaftaran service worker. Kode aplikasi/Firebase lainnya dipertahankan.
+- manifest.json: identitas aplikasi Android/PWA.
+- service-worker.js: cache shell dasar; request Firebase dan upload lintas domain tidak dicegat.
+- icons/: ikon aplikasi 192 dan 512.
+
+CARA PASANG DI REPOSITORY GITHUB:
+1. Buka repository https://github.com/deasafila12/ppsu-harmul
+2. Ganti file index.html di root repository dengan index.html dari paket ini.
+3. Upload manifest.json dan service-worker.js ke root repository.
+4. Buat folder icons di root, lalu upload ketiga PNG ke folder icons.
+5. Pastikan struktur akhirnya:
+   ppsu-harmul/
+   ├── index.html
+   ├── manifest.json
+   ├── service-worker.js
+   └── icons/
+       ├── icon-192.png
+       ├── icon-512.png
+       └── icon-512-maskable.png
+
+JANGAN menghapus atau mengganti file Firebase/Cloudflare/ImageKit lainnya.
+Setelah GitHub Pages selesai deploy, uji:
+https://deasafila12.github.io/ppsu-harmul/manifest.json
+https://deasafila12.github.io/ppsu-harmul/service-worker.js
+https://deasafila12.github.io/ppsu-harmul/icons/icon-192.png
+
+Catatan:
+- File HTML hasil ini dibuat dari file V20 yang diunggah. Sebelum mengganti index.html online, pastikan file V20 ini memang versi yang sedang dipakai di website.
+- Digital Asset Links (assetlinks.json) dan tanda tangan aplikasi Android masih diperlukan untuk pengalaman TWA layar penuh. Itu tahap berikutnya setelah PWA terpasang dan diuji.

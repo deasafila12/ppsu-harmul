@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff7900">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PPSU HARMUL">
+<link rel="manifest" href="/ppsu-harmul/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/ppsu-harmul/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/ppsu-harmul/icons/icon-192.png">
 <title>PPSU HARMUL | Harapan Mulia</title>
 <style>
 :root{--orange:#ff7900;--orange2:#ff8d00;--navy:#142e52;--ink:#172b4d;--muted:#66758d;--surface:#fff;--page:#edf1f8;--line:#e4e9f1;--shadow:0 5px 18px rgba(28,49,83,.12)}
@@ -2198,6 +2205,17 @@ window.saveHarmulSchedule=async function(event){event.preventDefault();if(!isSch
 window.deleteHarmulSchedule=async function(id){if(!isScheduleAdmin())return;const x=scheduleItems.find(v=>v.id===id);if(!x||!confirm('Hapus jadwal “'+(x.judul||'')+'”?'))return;try{await deleteDoc(doc(scheduleDb,'schedules',id));if(x.filePath){try{await deleteObject(ref(scheduleStorage,x.filePath));}catch(fileErr){console.warn('File jadwal tidak terhapus dari Storage:',fileErr);}}await window.loadHarmulSchedules();notify('Jadwal berhasil dihapus.');}catch(err){console.error(err);notify('Gagal menghapus jadwal. Periksa Firestore Rules.');}};
 window.loadHarmulSchedules=async function(){const host=document.getElementById('harmulScheduleList');if(!host)return;host.innerHTML='<div class="empty">Memuat jadwal...</div>';try{const snap=await getDocs(query(collection(scheduleDb,'schedules'),orderBy('tanggal','desc')));scheduleItems=snap.docs.map(d=>({id:d.id,...d.data()}));const role=String(window.currentUserRole||'').toLowerCase(),zone=String(window.currentUserZone||'').toUpperCase().replace('ZONA ','');const visible=scheduleItems.filter(x=>role==='admin'||x.zona==='SEMUA'||String(x.zona||'').toUpperCase()===zone);if(!visible.length){host.innerHTML='<div class="empty"><div class="big">▦</div><b>Belum Ada Jadwal Kerja</b><p>Jadwal yang diterbitkan Admin akan tampil di sini.</p></div>';return;}host.innerHTML=visible.map(x=>`<article style="padding:14px 0;border-bottom:1px solid #edf0f5"><div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><b style="font-size:14px">${scheduleEsc(x.judul||'Jadwal Kerja')}</b><div style="font-size:11px;color:#77849a;margin-top:5px">${scheduleEsc(x.tanggal||'-')} · ${scheduleEsc(scheduleZoneLabel(x.zona||'SEMUA'))}</div></div>${isScheduleAdmin()?`<button class="secondary" type="button" onclick="window.editHarmulSchedule('${x.id}')">Edit</button><button class="secondary" type="button" onclick="window.deleteHarmulSchedule('${x.id}')">Hapus</button>`:''}</div>${x.rincian?`<p style="font-size:12px;line-height:1.6;white-space:pre-wrap">${scheduleEsc(x.rincian)}</p>`:''}${x.fileUrl?`<a href="${scheduleEsc(x.fileUrl)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:7px;color:#176bba;font-size:12px;font-weight:700">📎 Buka file jadwal: ${scheduleEsc(x.fileName||'Lampiran')}</a>`:''}</article>`).join('');}catch(err){console.error('Muat jadwal:',err);host.innerHTML='<div class="empty"><div class="big">⚠️</div><b>Jadwal belum dapat dimuat</b><p>Periksa koneksi, Firestore Rules koleksi schedules, dan hak akses akun.</p></div>';}};
 
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/ppsu-harmul/service-worker.js", {
+      scope: "/ppsu-harmul/"
+    }).catch(function (error) {
+      console.warn("PWA service worker belum dapat didaftarkan:", error);
+    });
+  });
+}
 </script>
 </body>
 </html>
